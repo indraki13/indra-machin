@@ -1854,6 +1854,619 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   Feed de Portadas — Estuches CD Años 90 (Jewel Case)
+   -------------------------------------------------------------------------- */
+.cd-feed-section {
+    background-color: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 0.95rem 0.9rem 0.85rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 32px -10px rgba(36, 32, 26, 0.8);
+    transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.cd-feed-section:hover {
+    border-color: var(--color-glow);
+    box-shadow:
+        0 14px 36px -8px var(--glow-primary),
+        0 0 15px var(--glow-accent);
+}
+
+.cd-feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0 0.15rem;
+    flex-wrap: wrap;
+}
+
+.cd-feed-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+}
+
+.cd-feed-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.cd-header-icon {
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    filter: drop-shadow(0 0 8px var(--glow-primary));
+}
+
+.cd-feed-title {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text-main);
+    line-height: 1.15;
+}
+
+.cd-feed-subtitle {
+    font-size: 0.69rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    letter-spacing: 0.03em;
+}
+
+.cd-view-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    background-color: rgba(36, 32, 26, 0.62);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.cd-view-tab {
+    padding: 0.28rem 0.6rem;
+    border-radius: 9px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    transition: all var(--transition-smooth);
+}
+
+.cd-view-tab:hover {
+    color: var(--color-text-main);
+}
+
+.cd-view-tab.active {
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-glow);
+    box-shadow: 0 0 10px var(--glow-primary);
+}
+
+/* Grid Principal (3 columnas en mobile-first) */
+.cd-feed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem 0.78rem;
+    padding: 0.15rem 0.1rem;
+}
+
+/* Modo Estante (Carrusel horizontal con scroll-snap) */
+.cd-feed-grid.is-shelf {
+    display: flex;
+    flex-direction: row;
+    gap: 0.95rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0.2rem;
+    padding: 0.35rem 0.25rem 0.65rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-glow) rgba(36, 32, 26, 0.45);
+}
+
+.cd-feed-grid.is-shelf::-webkit-scrollbar {
+    height: 6px;
+}
+
+.cd-feed-grid.is-shelf::-webkit-scrollbar-track {
+    background: rgba(36, 32, 26, 0.45);
+    border-radius: 999px;
+}
+
+.cd-feed-grid.is-shelf::-webkit-scrollbar-thumb {
+    background: rgba(124, 103, 158, 0.55);
+    border-radius: 999px;
+}
+
+.cd-feed-grid.is-shelf .cd-jewel-item {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+}
+
+.cd-jewel-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cd-stage {
+    position: relative;
+    width: 100%;
+    padding-right: 4px;
+}
+
+/* Disco compacto asomando suavemente detrás del estuche */
+.cd-disc-peek {
+    position: absolute;
+    top: 6%;
+    right: 4px;
+    width: 78%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.72;
+    transform: translateX(0) rotate(0deg);
+    transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.36s ease;
+    background:
+        radial-gradient(circle at center,
+            rgba(24, 20, 26, 0.98) 0 11%,
+            rgba(225, 224, 232, 0.65) 11.5% 13.5%,
+            rgba(38, 30, 44, 0.85) 14% 25%,
+            rgba(255, 255, 255, 0.4) 25.5% 26.5%,
+            transparent 27%),
+        conic-gradient(from 35deg,
+            rgba(182, 180, 198, 0.88) 0deg,
+            rgba(124, 103, 158, 0.72) 48deg,
+            rgba(200, 199, 147, 0.78) 92deg,
+            rgba(235, 238, 248, 0.92) 136deg,
+            rgba(92, 128, 196, 0.7) 186deg,
+            rgba(205, 196, 220, 0.88) 240deg,
+            rgba(200, 199, 147, 0.75) 295deg,
+            rgba(182, 180, 198, 0.88) 360deg);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.cd-jewel-item:hover .cd-disc-peek,
+.cd-jewel-item:focus-visible .cd-disc-peek {
+    opacity: 1;
+    transform: translateX(6px) rotate(14deg);
+}
+
+.cd-feed-grid.is-shelf .cd-jewel-item:hover .cd-disc-peek,
+.cd-feed-grid.is-shelf .cd-jewel-item:focus-visible .cd-disc-peek {
+    transform: translateX(10px) rotate(18deg);
+}
+
+/* Estuche Jewel Case 90s (proporción real 142x125 mm) */
+.cd-case {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    aspect-ratio: 142 / 125;
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(40, 32, 42, 0.95), rgba(18, 15, 18, 0.98));
+    box-shadow:
+        0 8px 18px -5px rgba(10, 8, 12, 0.88),
+        0 2px 6px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    transform: translateY(0) scale(1);
+    transition:
+        transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cd-jewel-item:hover .cd-case,
+.cd-jewel-item:focus-visible .cd-case {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+        0 14px 26px -6px rgba(10, 8, 12, 0.95),
+        0 0 18px rgba(53, 54, 156, 0.65),
+        0 0 10px rgba(200, 199, 147, 0.25),
+        inset 0 0 0 1px rgba(200, 199, 147, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.cd-jewel-item:active .cd-case {
+    transform: translateY(-1px) scale(0.99);
+}
+
+/* Lomo acanalado izquierdo (Poliestireno ahumado translúcido) */
+.cd-spine {
+    position: relative;
+    width: 11.5%;
+    height: 100%;
+    flex-shrink: 0;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.16) 0px,
+            rgba(255, 255, 255, 0.16) 1px,
+            rgba(18, 14, 22, 0.74) 1px,
+            rgba(18, 14, 22, 0.74) 3px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.2) 0%,
+            rgba(63, 37, 72, 0.56) 24%,
+            rgba(24, 20, 26, 0.9) 55%,
+            rgba(53, 54, 156, 0.28) 84%,
+            rgba(255, 255, 255, 0.24) 100%
+        );
+    border-right: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+        inset 1px 0 0 rgba(255, 255, 255, 0.26),
+        inset -2px 0 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Brillo vertical especular sobre el lomo */
+.cd-spine::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 16%,
+        rgba(255, 255, 255, 0.18) 32%,
+        transparent 56%,
+        rgba(255, 255, 255, 0.12) 92%
+    );
+    pointer-events: none;
+}
+
+/* Bisagras moldeadas superior e inferior del estuche 90s */
+.cd-spine-hinge {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    height: 5.5%;
+    border-radius: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(20, 16, 22, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.cd-spine-hinge.top {
+    top: 4%;
+}
+
+.cd-spine-hinge.bottom {
+    bottom: 4%;
+}
+
+/* Ventana cuadrada 1:1 para la portada */
+.cd-cover-window {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #161318;
+}
+
+.cd-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s ease;
+}
+
+.cd-jewel-item:hover .cd-cover-img {
+    transform: scale(1.025);
+}
+
+/* Tapa transparente de acrílico / poliestireno con reflejos y pestañas */
+.cd-plastic-lid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+
+/* Bandas diagonales de reflejo acrílico */
+.cd-plastic-lid::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.04) 0%,
+        rgba(255, 255, 255, 0.22) 22%,
+        rgba(255, 255, 255, 0.03) 26%,
+        rgba(255, 255, 255, 0.11) 46%,
+        rgba(255, 255, 255, 0.0) 53%,
+        rgba(200, 199, 147, 0.09) 74%,
+        rgba(255, 255, 255, 0.0) 84%
+    );
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cd-jewel-item:hover .cd-plastic-lid::before {
+    transform: translate3d(6%, -4%, 0);
+}
+
+/* Bisel interno de la tapa + sombra del cuadernillo en el borde izquierdo */
+.cd-plastic-lid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+        inset -1px 0 0 rgba(255, 255, 255, 0.34),
+        inset 4px 0 8px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+/* Pestañas plásticas que sujetan el librillo (arriba y abajo) */
+.cd-clip {
+    position: absolute;
+    right: 18%;
+    width: 15%;
+    height: 4.5%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(210, 205, 225, 0.14) 55%,
+        rgba(255, 255, 255, 0.28) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.cd-clip.clip-top {
+    top: 0;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+}
+
+.cd-clip.clip-bottom {
+    bottom: 0;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+/* Etiquetas visibles solo en Modo Estante */
+.cd-shelf-caption {
+    display: none;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0 0.15rem;
+}
+
+.cd-feed-grid.is-shelf .cd-shelf-caption {
+    display: flex;
+}
+
+.cd-cat-code {
+    font-family: var(--font-tech);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    line-height: 1;
+}
+
+.cd-caption-title {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cd-feed-footer {
+    border-top: 1px solid rgba(124, 103, 158, 0.2);
+    padding-top: 0.55rem;
+    text-align: center;
+    font-family: var(--font-tech);
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Lightbox de Portadas CD 90s
+   -------------------------------------------------------------------------- */
+.modal-cd-dialog {
+    max-width: 470px;
+    padding: 1.25rem;
+    gap: 0.95rem;
+}
+
+.modal-cd-header {
+    padding-bottom: 0.75rem;
+}
+
+.modal-cd-body {
+    gap: 0.95rem;
+}
+
+.cd-modal-stage {
+    perspective: 950px;
+    padding: 0.45rem 1rem 0.65rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: pan-y;
+}
+
+.cd-case-lg {
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    overflow: visible;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --glare-x: 0px;
+    --glare-y: 0px;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition:
+        transform 0.22s ease-out,
+        aspect-ratio 0.32s ease,
+        border-radius 0.32s ease,
+        box-shadow 0.32s ease;
+    box-shadow:
+        0 20px 42px -10px rgba(8, 6, 10, 0.95),
+        0 0 28px rgba(53, 54, 156, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.cd-case-lg .cd-spine {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.18) 0px,
+            rgba(255, 255, 255, 0.18) 1px,
+            rgba(18, 14, 22, 0.78) 1px,
+            rgba(18, 14, 22, 0.78) 4px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(63, 37, 72, 0.58) 24%,
+            rgba(24, 20, 26, 0.92) 55%,
+            rgba(53, 54, 156, 0.32) 84%,
+            rgba(255, 255, 255, 0.26) 100%
+        );
+}
+
+.cd-case-lg .cd-cover-window {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.cd-case-lg .cd-plastic-lid::before {
+    transform: translate3d(var(--glare-x), var(--glare-y), 0);
+    transition: transform 0.18s ease-out;
+}
+
+.cd-disc-peek-lg {
+    top: 5%;
+    right: -18px;
+    width: 78%;
+    opacity: 0.94;
+    z-index: -1;
+    transform: translateX(0) rotate(12deg);
+}
+
+/* Modo "Sin estuche" (Artwork puro 1:1 sin bordes ni plástico) */
+.cd-case-lg.no-plastic {
+    aspect-ratio: 1 / 1;
+    max-width: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+        0 18px 40px -8px rgba(8, 6, 10, 0.92),
+        0 0 26px rgba(53, 54, 156, 0.42),
+        inset 0 0 0 1px rgba(200, 199, 147, 0.35);
+}
+
+.cd-case-lg.no-plastic .cd-spine,
+.cd-case-lg.no-plastic .cd-plastic-lid,
+.cd-case-lg.no-plastic .cd-disc-peek-lg {
+    display: none;
+}
+
+.cd-case-lg.no-plastic .cd-cover-window {
+    border-radius: 12px;
+}
+
+/* Barra de navegación del Lightbox CD */
+.cd-modal-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.cd-nav-btn,
+.cd-plastic-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    padding: 0.48rem 0.72rem;
+    border-radius: 10px;
+    background: rgba(36, 32, 26, 0.72);
+    border: 1px solid var(--border-subtle);
+    color: var(--color-text-main);
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: all var(--transition-smooth);
+}
+
+.cd-nav-btn:hover,
+.cd-plastic-toggle-btn:hover {
+    background: var(--color-surface);
+    border-color: var(--color-glow);
+    box-shadow: 0 0 12px var(--glow-primary);
+}
+
+.cd-counter-pill {
+    font-family: var(--font-tech);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-main);
+    background: rgba(36, 32, 26, 0.65);
+    border: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd-case,
+    .cd-case-lg,
+    .cd-disc-peek,
+    .cd-cover-img,
+    .cd-plastic-lid::before {
+        transition: none;
+    }
+
+    .cd-case-lg {
+        transform: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
    Ajustes Responsivos
    -------------------------------------------------------------------------- */
 @media (max-width: 400px) {
@@ -1894,6 +2507,29 @@ button {
     .floating-tape-btn {
         font-size: 0.7rem;
         padding: 0.4rem 0.95rem;
+    }
+
+    .cd-feed-section {
+        padding: 0.85rem 0.75rem 0.75rem;
+    }
+
+    .cd-feed-grid {
+        gap: 0.7rem 0.62rem;
+    }
+
+    .cd-modal-stage {
+        padding: 0.3rem 0.75rem 0.5rem;
+    }
+
+    .cd-disc-peek-lg {
+        right: -12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cd-feed-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem 0.75rem;
     }
 }
 
