@@ -467,7 +467,7 @@
                         <i class="fa-solid fa-compact-disc cd-header-icon" aria-hidden="true"></i>
                         <h2 class="cd-feed-title">Portadas &amp; Arte</h2>
                     </div>
-                    <p class="cd-feed-subtitle">Archivo visual · 12 ediciones CD '90s</p>
+                    <p class="cd-feed-subtitle">Archivo visual · 15 ediciones CD '90s</p>
                 </div>
                 <div class="cd-view-tabs" role="group" aria-label="Modo de visualización de portadas">
                     <button type="button" class="cd-view-tab active" id="cd-view-grid" onclick="setCdFeedView('grid')" aria-pressed="true">
@@ -757,10 +757,79 @@
                         <span class="cd-caption-title">Indraki</span>
                     </div>
                 </button>
+
+                <button type="button" class="cd-jewel-item" data-cd-index="12" onclick="openCdModal(12)" aria-label="Ver portada IND-13: De Siglo en Siglo">
+                    <div class="cd-stage">
+                        <span class="cd-disc-peek" aria-hidden="true"></span>
+                        <div class="cd-case">
+                            <div class="cd-spine" aria-hidden="true">
+                                <span class="cd-spine-hinge top"></span>
+                                <span class="cd-spine-hinge bottom"></span>
+                            </div>
+                            <div class="cd-cover-window">
+                                <img src="image/thumbs/13.jpg" alt="Portada De Siglo en Siglo — Indraki" class="cd-cover-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='image/De%20Siglo%20en%20Siglo.png';">
+                                <div class="cd-plastic-lid" aria-hidden="true">
+                                    <span class="cd-clip clip-top"></span>
+                                    <span class="cd-clip clip-bottom"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cd-shelf-caption">
+                        <span class="cd-cat-code">IND-13</span>
+                        <span class="cd-caption-title">De Siglo en Siglo</span>
+                    </div>
+                </button>
+
+                <button type="button" class="cd-jewel-item" data-cd-index="13" onclick="openCdModal(13)" aria-label="Ver portada IND-14: Plandemia">
+                    <div class="cd-stage">
+                        <span class="cd-disc-peek" aria-hidden="true"></span>
+                        <div class="cd-case">
+                            <div class="cd-spine" aria-hidden="true">
+                                <span class="cd-spine-hinge top"></span>
+                                <span class="cd-spine-hinge bottom"></span>
+                            </div>
+                            <div class="cd-cover-window">
+                                <img src="image/thumbs/14.jpg" alt="Portada Plandemia — Indraki" class="cd-cover-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='image/Plandemia.png';">
+                                <div class="cd-plastic-lid" aria-hidden="true">
+                                    <span class="cd-clip clip-top"></span>
+                                    <span class="cd-clip clip-bottom"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cd-shelf-caption">
+                        <span class="cd-cat-code">IND-14</span>
+                        <span class="cd-caption-title">Plandemia</span>
+                    </div>
+                </button>
+
+                <button type="button" class="cd-jewel-item" data-cd-index="14" onclick="openCdModal(14)" aria-label="Ver portada IND-15: Sujeto Tácito">
+                    <div class="cd-stage">
+                        <span class="cd-disc-peek" aria-hidden="true"></span>
+                        <div class="cd-case">
+                            <div class="cd-spine" aria-hidden="true">
+                                <span class="cd-spine-hinge top"></span>
+                                <span class="cd-spine-hinge bottom"></span>
+                            </div>
+                            <div class="cd-cover-window">
+                                <img src="image/thumbs/15.jpg" alt="Portada Sujeto Tácito — Indraki" class="cd-cover-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='image/Sujeto%20tacito.png';">
+                                <div class="cd-plastic-lid" aria-hidden="true">
+                                    <span class="cd-clip clip-top"></span>
+                                    <span class="cd-clip clip-bottom"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cd-shelf-caption">
+                        <span class="cd-cat-code">IND-15</span>
+                        <span class="cd-caption-title">Sujeto Tácito</span>
+                    </div>
+                </button>
             </div>
 
             <div class="cd-feed-footer">
-                <span>12 PORTADAS · TOCÁ UN CD PARA AMPLIAR</span>
+                <span>15 PORTADAS · TOCÁ UN CD PARA AMPLIAR</span>
             </div>
         </section>
 
@@ -1211,7 +1280,7 @@
                         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                         <span>Ant.</span>
                     </button>
-                    <span class="cd-counter-pill" id="modal-cd-counter">01 / 12</span>
+                    <span class="cd-counter-pill" id="modal-cd-counter">01 / 15</span>
                     <button type="button" class="cd-plastic-toggle-btn" id="cd-plastic-toggle-btn" onclick="toggleCdPlastic()">
                         <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
                         <span>Sin estuche</span>
@@ -1434,7 +1503,10 @@
             { id: 9,  code: 'IND-09', title: 'Horizonte Collage', subtitle: 'Arte Conceptual · Portada #09',    thumb: 'image/thumbs/9.jpg',  full: 'image/9.png' },
             { id: 10, code: 'IND-10', title: 'Crónicas del Caos', subtitle: 'DMG · Portada',                    thumb: 'image/thumbs/10.jpg', full: 'image/10.png' },
             { id: 11, code: 'IND-11', title: 'Eclipse Urbano',    subtitle: 'Arte Visual · Portada #11',        thumb: 'image/thumbs/11.jpg', full: 'image/11.png' },
-            { id: 12, code: 'IND-12', title: 'Indraki',           subtitle: 'Collage Oficial · Portada #12',    thumb: 'image/thumbs/12.jpg', full: 'image/12.png' }
+            { id: 12, code: 'IND-12', title: 'Indraki',           subtitle: 'Collage Oficial · Portada #12',    thumb: 'image/thumbs/12.jpg', full: 'image/12.png' },
+            { id: 13, code: 'IND-13', title: 'De Siglo en Siglo', subtitle: 'Xhale Krom ft. So Repetto · Portada', thumb: 'image/thumbs/13.jpg', full: 'image/De%20Siglo%20en%20Siglo.png' },
+            { id: 14, code: 'IND-14', title: 'Plandemia',         subtitle: 'Portada · Dirección de Arte',      thumb: 'image/thumbs/14.jpg', full: 'image/Plandemia.png' },
+            { id: 15, code: 'IND-15', title: 'Sujeto Tácito',     subtitle: 'Indraki · Portada Oficial',        thumb: 'image/thumbs/15.jpg', full: 'image/Sujeto%20tacito.png' }
         ];
 
         let currentCdIndex = 0;
