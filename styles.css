@@ -1546,6 +1546,64 @@ button {
     color: var(--color-text-muted);
 }
 
+/* Modal Fechas: Bloque de Ubicación, Mapa Google Maps y Botón Cómo llegar */
+.event-location-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.event-location-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.event-map-frame {
+    width: 100%;
+    height: 195px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: rgba(18, 15, 22, 0.9);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.event-map-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.event-directions-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.68rem 0.9rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-glow) 0%, rgba(63, 37, 72, 0.95) 100%);
+    border: 1px solid var(--color-text-main);
+    color: var(--color-text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all var(--transition-smooth);
+}
+
+.event-directions-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px var(--glow-primary);
+    filter: brightness(1.06);
+}
+
+.event-dir-ext {
+    font-size: 0.68rem;
+    opacity: 0.85;
+}
+
 /* Modal Beats: Lista de pistas */
 .track-row {
     display: flex;

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://indraki13.com/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,7 +13,7 @@
     </image:image>
     <image:image>
       <image:loc>https://indraki13.com/evento.jpeg</image:loc>
-      <image:title>Flyer Ciclo Fragua Volumen 11 - Indraki</image:title>
+      <image:title>Flyer Original Gordo Bruno en TCQ - Indraki</image:title>
       <image:caption>Próximas fechas y show en vivo de Indraki</image:caption>
     </image:image>
   </url>
